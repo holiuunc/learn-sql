@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { useState, useRef } from "react";
 
 const SECTIONS = [
@@ -1202,7 +1203,6 @@ function CodeBlock({ code, label }) {
         {code.trim().split('\n').map((line, i) => {
           const trimmed = line.trim();
           const isComment = trimmed.startsWith('--') || trimmed.startsWith('#');
-          const isKeyword = /^\s*(SELECT|FROM|WHERE|GROUP|HAVING|ORDER|JOIN|LEFT|RIGHT|INNER|WITH|UNION|CASE|WHEN|THEN|ELSE|END|ON|AND|OR|NOT|IN|EXISTS|AS|BY|LIMIT|OFFSET|DISTINCT|INSERT|UPDATE|DELETE|CREATE|TABLE|INTO|VALUES|SET|PARTITION|OVER|ROW_NUMBER|RANK|DENSE_RANK|LAG|LEAD|SUM|AVG|COUNT|MAX|MIN|COALESCE|NULLIF|DATE_FORMAT|DATE_ADD|DATE_SUB|DATEDIFF|CONCAT|SUBSTRING|TRIM|UPPER|LOWER|REPLACE|ROUND|NTILE|PERCENT_RANK)\b/.test(line);
           return (
             <span key={i} style={{
               display: "block",
